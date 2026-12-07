@@ -2,247 +2,304 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F9EC7E" />
-  <title>Clockenflap Sunday · 6 Dec 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5ea77" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Clockenflap" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <title>Clockenflap 2026 — Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cf-yellow: #F9EC7E;
-      --cf-teal: #0F3538;
-      --cf-teal-dark: #092325;
-      --cf-cream: #FFFDF5;
-      --cf-ink: #111D1E;
-      --cf-muted: #526365;
-      --cf-border: rgba(15, 53, 56, 0.14);
-      --cf-card: #FFFFFF;
-      --cf-surface: #F7F4E9;
-
-      /* Stage colors from poster */
-      --st-harbour-bg: #FCF08E;
-      --st-harbour-accent: #B45309;
-      --st-orbit-bg: #F6A4BE;
-      --st-orbit-accent: #9D174D;
-      --st-park-bg: #A7F3D0;
-      --st-park-accent: #065F46;
-      --st-robot-bg: #FEF08A;
-      --st-robot-accent: #854D0E;
-      --st-poly-bg: #FBCFE8;
-      --st-poly-accent: #BE185D;
-      --st-minky-bg: #99F6E4;
-      --st-minky-accent: #115E59;
-
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 53, 56, 0.07);
-      --shadow-lg: 0 16px 40px rgba(9, 35, 37, 0.28);
+      --bg-yellow: #f5ea77;
+      --header-green: #143529;
+      --grid-bg: #fdf6ec;
+      --grid-line: #e8dccb;
+      --col-border: #e2d35c;
+      --tile-yellow: #faee87;
+      --tile-pink: #f495a1;
+      --tile-mint: #a8f2d4;
+      --tile-grey: #c7c7c7;
+      --text-dark: #143529;
+      --surface-muted: rgba(20, 53, 41, 0.08);
+      --border-subtle: rgba(20, 53, 41, 0.16);
+      --card-bg: #ffffff;
+      --text-muted: #4b6359;
+      --shadow-lg: 0 18px 42px rgba(20, 53, 41, 0.28);
     }
 
     body.dark {
-      --cf-cream: #0B1415;
-      --cf-ink: #F2F7F7;
-      --cf-muted: #98AEB0;
-      --cf-border: rgba(249, 236, 126, 0.16);
-      --cf-card: #132224;
-      --cf-surface: #0F1B1D;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --bg-yellow: #0d1f18;
+      --header-green: #143529;
+      --grid-bg: #12211b;
+      --grid-line: #21362e;
+      --col-border: #2a473c;
+      --text-dark: #eef5f0;
+      --surface-muted: rgba(245, 234, 119, 0.1);
+      --border-subtle: rgba(245, 234, 119, 0.16);
+      --card-bg: #152821;
+      --text-muted: #9eb5aa;
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.55);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--cf-cream);
-      color: var(--cf-ink);
-      line-height: 1.4;
-      overscroll-behavior-y: contain;
+      height: 100%;
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-yellow);
+      color: var(--text-dark);
+      overflow: hidden;
     }
 
-    /* Header */
-    .hero {
-      background: var(--cf-yellow);
-      color: var(--cf-teal);
-      padding: 14px 16px 12px;
-      border-bottom: 3px solid var(--cf-teal);
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
     }
 
-    .hero-top {
+    /* HEADER — PWA safe-area aware */
+    .poster-header {
+      flex: 0 0 auto;
+      background: var(--bg-yellow);
+      color: var(--text-dark);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 10px;
+      border-bottom: 2.5px solid var(--header-green);
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
+      position: relative;
+      z-index: 40;
     }
 
-    .brand {
-      font-size: 26px;
-      font-weight: 900;
+    body.dark .poster-header {
+      border-bottom-color: #2a473c;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 0.95;
+      color: var(--text-dark);
     }
 
-    .date-badge {
-      text-align: right;
-      font-size: 11px;
-      font-weight: 800;
+    .date-sub {
+      font-size: 10px;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1.25;
-    }
-
-    .date-badge span {
-      display: block;
-      font-weight: 600;
       opacity: 0.85;
-      font-size: 10.5px;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .hero-meta {
-      margin-top: 10px;
+    .header-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .clock-pill {
-      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--cf-teal);
-      color: var(--cf-yellow);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      flex-shrink: 0;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ADE80;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      background: rgba(15, 53, 56, 0.1);
-      color: var(--cf-teal);
-      border: 1.5px solid rgba(15, 53, 56, 0.25);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .day-switcher {
       display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Sticky Controls */
-    .controls {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--cf-cream);
-      border-bottom: 1px solid var(--cf-border);
-      padding: 10px 12px 8px;
-      backdrop-filter: blur(10px);
-    }
-
-    .view-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--cf-surface);
-      border: 1px solid var(--cf-border);
+      background: rgba(20, 53, 41, 0.12);
+      border: 1.5px solid var(--text-dark);
       border-radius: 10px;
-      padding: 3px;
+      padding: 2px;
       gap: 2px;
     }
 
-    .seg-btn {
+    body.dark .day-switcher {
+      background: rgba(245, 234, 119, 0.08);
+      border-color: rgba(245, 234, 119, 0.35);
+    }
+
+    .day-btn {
       border: none;
       background: transparent;
-      color: var(--cf-muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 11px;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 8px;
       border-radius: 7px;
       cursor: pointer;
+      line-height: 1;
     }
 
-    .seg-btn.active {
-      background: var(--cf-teal);
-      color: var(--cf-yellow);
+    .day-btn.active {
+      background: var(--header-green);
+      color: #f5ea77;
     }
 
-    body.dark .seg-btn.active {
-      background: var(--cf-yellow);
-      color: var(--cf-teal);
+    body.dark .day-btn.active {
+      background: #f5ea77;
+      color: #143529;
     }
 
-    .my-btn {
-      border: 1.5px solid var(--cf-border);
-      background: var(--cf-card);
-      color: var(--cf-ink);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
+    .hamburger-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--text-dark);
+      background: rgba(255, 255, 255, 0.38);
+      color: var(--text-dark);
+      font-size: 19px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
-    .my-btn.active {
-      background: var(--cf-teal);
-      color: var(--cf-yellow);
-      border-color: var(--cf-teal);
+    body.dark .hamburger-btn {
+      background: rgba(245, 234, 119, 0.12);
     }
 
-    body.dark .my-btn.active {
-      background: var(--cf-yellow);
-      color: var(--cf-teal);
-      border-color: var(--cf-yellow);
+    /* HAMBURGER ICON MENU */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      background: rgba(20, 53, 41, 0.25);
     }
 
-    /* Stage Pills */
-    .stage-pills {
+    .menu-backdrop.open { display: block; }
+
+    .menu-panel {
+      position: fixed;
+      top: calc(60px + env(safe-area-inset-top, 0px));
+      right: 12px;
+      width: 214px;
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border: 2px solid var(--header-green);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      z-index: 70;
+      display: none;
+    }
+
+    body.dark .menu-panel { border-color: #2a473c; }
+
+    .menu-panel.open {
+      display: block;
+      animation: popIn 0.14s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .menu-section {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .menu-section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .menu-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .icon-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .icon-opt {
       display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-muted);
+      color: var(--text-dark);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .icon-opt svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-opt.active {
+      background: var(--header-green);
+      color: #f5ea77;
+      border-color: var(--header-green);
+    }
+
+    body.dark .icon-opt.active {
+      background: #f5ea77;
+      color: #143529;
+      border-color: #f5ea77;
+    }
+
+    /* STAGE FILTER BAR */
+    .controls {
+      flex: 0 0 auto;
+      background: var(--bg-yellow);
+      border-bottom: 2px solid var(--border-subtle);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 2px;
     }
-    .stage-pills::-webkit-scrollbar { display: none; }
+    .controls::-webkit-scrollbar { display: none; }
 
-    .stage-pill {
+    .my-btn, .stage-pill {
       flex: 0 0 auto;
-      border: 1.5px solid var(--cf-border);
-      background: var(--cf-card);
-      color: var(--cf-ink);
+      border: 1.5px solid var(--text-dark);
+      background: rgba(255, 255, 255, 0.72);
+      color: #143529;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 11px;
@@ -250,8 +307,26 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
+    }
+
+    body.dark .my-btn, body.dark .stage-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef5f0;
+      border-color: rgba(245, 234, 119, 0.35);
+    }
+
+    .my-btn.active, .stage-pill.active {
+      background: var(--header-green);
+      color: #f5ea77;
+      border-color: var(--header-green);
+    }
+
+    body.dark .my-btn.active, body.dark .stage-pill.active {
+      background: #f5ea77;
+      color: #143529;
+      border-color: #f5ea77;
     }
 
     .stage-pill .dot {
@@ -260,318 +335,175 @@
       border-radius: 50%;
     }
 
-    .stage-pill.active {
-      background: var(--cf-teal);
-      color: #fff;
-      border-color: var(--cf-teal);
-    }
-
-    body.dark .stage-pill.active {
-      background: var(--cf-yellow);
-      color: var(--cf-teal);
-      border-color: var(--cf-yellow);
-    }
-
-    /* Main Content */
+    /* MAIN SCROLLABLE TIMETABLE */
     .main {
-      padding: 12px 12px 90px;
-      max-width: 900px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      background: var(--grid-bg);
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-placeholder {
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 360px;
       margin: 0 auto;
+      color: var(--text-muted);
     }
 
-    /* Now Playing Banner */
-    .now-banner {
-      background: var(--cf-card);
-      border: 1.5px solid var(--cf-border);
-      border-left: 5px solid #16A34A;
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+    .day-placeholder h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
     }
 
-    .now-banner-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #16A34A;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .day-placeholder p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
     }
 
-    .now-chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .now-chips::-webkit-scrollbar { display: none; }
-
-    .now-chip {
-      flex: 0 0 auto;
-      background: var(--cf-surface);
-      border: 1px solid var(--cf-border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
-      min-width: 150px;
-    }
-
-    .now-chip-name {
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .now-chip-meta {
-      font-size: 11px;
-      color: var(--cf-muted);
-      font-weight: 600;
-    }
-
-    /* Timeline List View */
-    .time-group {
-      margin-bottom: 18px;
-    }
-
-    .time-header {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cf-muted);
-      margin: 0 0 8px 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .time-header::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--cf-border);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .artist-card {
-      position: relative;
-      background: var(--cf-card);
-      border: 1.5px solid var(--cf-border);
-      border-radius: var(--radius);
-      padding: 12px 13px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .artist-card:active {
-      transform: scale(0.985);
-    }
-
-    .artist-card.past {
-      opacity: 0.62;
-    }
-
-    .artist-card.live {
-      border-color: #16A34A;
-      box-shadow: 0 0 0 1.5px #16A34A, var(--shadow);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stage-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: #111D1E;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-pill {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #DCFCE7;
-      color: #166534;
-    }
-
-    .star-btn {
+    .day-placeholder button {
       border: none;
-      background: transparent;
-      font-size: 19px;
-      line-height: 1;
-      padding: 2px 4px;
+      background: var(--header-green);
+      color: #f5ea77;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
       cursor: pointer;
-      color: var(--cf-muted);
     }
 
-    .star-btn.starred {
-      color: #F59E0B;
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .card-sub {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--cf-muted);
-      font-weight: 600;
-    }
-
-    .card-hook {
-      font-size: 12.5px;
-      color: var(--cf-ink);
-      opacity: 0.88;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Poster Grid View */
-    .grid-wrap {
-      overflow-x: auto;
-      background: var(--cf-card);
-      border: 1.5px solid var(--cf-border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
+    /* VERTICAL STAGE GRID */
     .poster-grid {
       display: grid;
-      grid-template-columns: 46px repeat(6, minmax(126px, 1fr));
-      min-width: 800px;
       position: relative;
+      background: var(--grid-bg);
     }
 
     .pg-corner, .pg-stage-head {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: var(--cf-teal);
-      color: #FFFFFF;
-      font-size: 11px;
+      z-index: 20;
+      background: var(--header-green);
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 800;
       text-align: center;
-      padding: 9px 6px;
-      border-right: 1px solid rgba(255,255,255,0.15);
+      padding: 11px 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
       letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
     }
 
     .pg-corner {
       left: 0;
-      z-index: 12;
-      color: var(--cf-yellow);
+      z-index: 25;
+      color: #f5ea77;
+      font-size: 11px;
     }
 
     .pg-time-col {
       position: sticky;
       left: 0;
-      z-index: 8;
-      background: var(--cf-surface);
-      border-right: 1px solid var(--cf-border);
+      z-index: 15;
+      background: var(--bg-yellow);
+      border-right: 2px solid var(--col-border);
+      user-select: none;
     }
 
     .pg-hour {
-      height: 68px; /* 68px per hour = 1.133px/min */
-      font-size: 11px;
+      height: 88px;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--cf-muted);
-      padding: 4px 6px 0;
-      border-bottom: 1px dashed var(--cf-border);
+      color: var(--text-dark);
+      padding: 5px 4px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--grid-line);
     }
 
     .pg-stage-col {
       position: relative;
-      height: 680px; /* 13:00 to 23:00 = 10 hours * 68px */
-      border-right: 1px solid var(--cf-border);
-      background-image: linear-gradient(to bottom, var(--cf-border) 1px, transparent 1px);
-      background-size: 100% 68px;
+      border-right: 2px solid var(--col-border);
+      background-image:
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 88px, 100% 44px;
+      background-position: 0 0, 0 44px;
     }
 
-    .pg-tile {
+    .pg-stage-col:last-child { border-right: none; }
+
+    .act-tile {
       position: absolute;
-      left: 4px;
-      right: 4px;
-      border-radius: 8px;
-      padding: 5px 7px;
-      color: #111D1E;
-      cursor: pointer;
-      overflow: hidden;
-      border: 1.5px solid rgba(15, 53, 56, 0.22);
+      left: 0;
+      right: 0;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      justify-content: flex-end;
+      cursor: pointer;
+      border-bottom: 1.5px solid rgba(20, 53, 41, 0.18);
+      overflow: hidden;
+      z-index: 2;
+      color: #143529;
+      transition: filter 0.12s ease;
     }
 
-    .pg-tile.starred {
-      border: 2px solid #0F3538;
-      box-shadow: 0 0 0 2px #F59E0B;
+    .act-tile:active { filter: brightness(0.95); }
+
+    .act-tile.past {
+      background-color: #d7dcd8 !important;
+      color: #5c6862 !important;
+      opacity: 0.72;
+      filter: grayscale(0.45);
     }
 
-    .pg-tile-name {
-      font-size: 11.5px;
-      font-weight: 900;
-      line-height: 1.12;
+    body.dark .act-tile.past {
+      background-color: #25332d !important;
+      color: #889991 !important;
+    }
+
+    .act-tile.live {
+      box-shadow: inset 0 0 0 2.5px #16a34a;
+      z-index: 5;
+    }
+
+    .act-tile.starred {
+      box-shadow: inset 0 0 0 3px #000000;
+      z-index: 6;
+    }
+
+    .act-name {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.08;
+      text-transform: uppercase;
       letter-spacing: -0.01em;
     }
 
-    .pg-tile-time {
-      font-size: 10px;
+    .act-time {
+      font-size: 11px;
       font-weight: 700;
-      opacity: 0.85;
+      line-height: 1.2;
+      margin-top: 2px;
+      opacity: 0.88;
     }
 
     .pg-family {
       position: absolute;
-      left: 4px;
-      right: 4px;
-      border-radius: 8px;
-      background: rgba(128, 138, 140, 0.22);
-      color: var(--cf-muted);
+      left: 0;
+      right: 0;
+      background-color: var(--tile-grey);
+      color: #143529;
       font-size: 10.5px;
       font-weight: 800;
       display: flex;
@@ -580,15 +512,16 @@
       text-align: center;
       padding: 8px;
       letter-spacing: 0.03em;
+      border-bottom: 1.5px solid rgba(20, 53, 41, 0.18);
     }
 
     .pg-now-line {
       position: absolute;
       left: 0;
       right: 0;
-      height: 2px;
-      background: #EF4444;
-      z-index: 9;
+      height: 2.5px;
+      background: #dc2626;
+      z-index: 12;
       pointer-events: none;
     }
 
@@ -597,48 +530,192 @@
       position: absolute;
       left: 4px;
       top: -9px;
-      background: #EF4444;
+      background: #dc2626;
       color: #fff;
       font-size: 9px;
-      font-weight: 900;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* GANTT CHART VIEW */
+    .gantt-grid {
+      display: grid;
+      position: relative;
+      background: var(--grid-bg);
+    }
+
+    .gg-corner {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 25;
+      background: var(--header-green);
+      color: #f5ea77;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-right: 2px solid var(--col-border);
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.04em;
+    }
+
+    .gg-time-head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-green);
+      color: #ffffff;
+      display: flex;
+    }
+
+    .gg-hour-cell {
+      width: 132px;
+      flex: 0 0 132px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 11px 8px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .gg-stage-label {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      background: var(--bg-yellow);
+      color: var(--text-dark);
+      border-right: 2px solid var(--col-border);
+      border-bottom: 2px solid var(--col-border);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+
+    .gg-stage-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .gg-stage-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .gg-row-track {
+      position: relative;
+      height: 86px;
+      border-bottom: 2px solid var(--col-border);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+      background-size: 132px 100%, 66px 100%;
+      background-position: 0 0, 66px 0;
+    }
+
+    .gg-tile {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      padding: 7px 9px;
+      color: #143529;
+      cursor: pointer;
+      overflow: hidden;
+      border-right: 1.5px solid rgba(20, 53, 41, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      z-index: 2;
+    }
+
+    .gg-tile:active { filter: brightness(0.95); }
+
+    .gg-tile.past {
+      background-color: #d7dcd8 !important;
+      color: #5c6862 !important;
+      opacity: 0.72;
+      filter: grayscale(0.45);
+    }
+
+    body.dark .gg-tile.past {
+      background-color: #25332d !important;
+      color: #889991 !important;
+    }
+
+    .gg-tile.live {
+      box-shadow: inset 0 0 0 2.5px #16a34a;
+      z-index: 5;
+    }
+
+    .gg-tile.starred {
+      box-shadow: inset 0 0 0 3px #000000;
+      z-index: 6;
+    }
+
+    .gg-family {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--tile-grey);
+      color: #143529;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      border-right: 1.5px solid rgba(20, 53, 41, 0.18);
+    }
+
+    .gg-now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #dc2626;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .gg-now-line::before {
+      content: "NOW";
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
       padding: 1px 4px;
       border-radius: 4px;
     }
 
-    /* Clash Alert */
-    .clash-alert {
-      background: #FEF3C7;
-      color: #92400E;
-      border: 1.5px solid #F59E0B;
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--cf-muted);
-      font-size: 14px;
-    }
-
-    /* Bottom Sheet Modal */
+    /* OPTION 3 SWISS POSTER BRUTALIST ARTIST MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 35, 37, 0.62);
+      background: rgba(20, 53, 41, 0.65);
       backdrop-filter: blur(4px);
       z-index: 100;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      padding: 12px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     @media (min-width: 640px) {
       .modal-backdrop.open {
@@ -647,666 +724,354 @@
       }
     }
 
-    .modal-sheet {
-      background: var(--cf-card);
-      color: var(--cf-ink);
+    .c03-modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
-      box-shadow: var(--shadow-lg);
-      animation: slideUp 0.2s ease-out;
+      background: var(--grid-bg);
+      color: var(--text-dark);
+      border: 2.5px solid #143529;
+      box-shadow: 6px 6px 0 #143529;
+      border-radius: 14px;
+      padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+      animation: slideUp 0.16s ease-out;
     }
 
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 20px;
-        padding: 20px 22px 24px;
-      }
+    body.dark .c03-modal {
+      border-color: #f5ea77;
+      box-shadow: 6px 6px 0 #f5ea77;
     }
 
     @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
+      from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .drag-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--cf-border);
-      margin: 0 auto 12px;
-    }
-
-    @media (min-width: 640px) {
-      .drag-handle { display: none; }
-    }
-
-    .modal-head {
+    .c03-top-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #143529;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    body.dark .c03-top-row {
+      border-bottom-color: rgba(245, 234, 119, 0.35);
+    }
+
+    .c03-stage-time {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .close-btn {
-      border: none;
-      background: var(--cf-surface);
-      color: var(--cf-ink);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .modal-artist {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin: 8px 0 6px;
-    }
-
-    .modal-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .meta-chip {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: var(--cf-surface);
-      border: 1px solid var(--cf-border);
-    }
-
-    .facts-box {
-      background: var(--cf-surface);
-      border: 1px solid var(--cf-border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 16px;
-    }
-
-    .facts-label {
+    .c03-stage {
+      font-family: 'Lexend', sans-serif;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cf-muted);
-      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+      color: #143529;
+      padding: 4px 9px;
+      border: 1.5px solid #143529;
     }
 
-    .facts-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 14px;
+    .c03-time {
+      font-family: 'Lexend', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
-    .modal-cta-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
-
-    .btn-ai {
-      display: flex;
+    .c03-close {
+      border: 1.5px solid var(--text-dark);
+      background: transparent;
+      color: var(--text-dark);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-family: 'Lexend', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .c03-name {
+      font-family: 'Space Grotesk', 'Lexend', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .c03-tags {
+      font-family: 'Lexend', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .c03-facts {
+      background: var(--card-bg);
+      border: 1.5px solid #143529;
+      padding: 12px 13px;
+      font-family: 'Lexend', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      background: var(--cf-teal);
-      color: var(--cf-yellow);
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 800;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
+      margin-bottom: 14px;
     }
 
-    body.dark .btn-ai {
-      background: var(--cf-yellow);
-      color: var(--cf-teal);
+    body.dark .c03-facts {
+      border-color: rgba(245, 234, 119, 0.3);
     }
 
-    .btn-star-full {
+    .c03-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .c03-btn-search {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: var(--cf-surface);
-      color: var(--cf-ink);
-      border: 1.5px solid var(--cf-border);
-      font-size: 13.5px;
+      text-decoration: none;
+      background: #faee87;
+      border: 2px solid #143529;
+      color: #143529;
+      font-family: 'Lexend', sans-serif;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 11px 14px;
-      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
       cursor: pointer;
     }
 
-    .btn-star-full.starred {
-      background: #FEF3C7;
-      color: #92400E;
-      border-color: #F59E0B;
+    .c03-btn-star {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--card-bg);
+      border: 2px solid #143529;
+      color: var(--text-dark);
+      font-family: 'Lexend', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 11px 10px;
+      cursor: pointer;
     }
 
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: var(--cf-muted);
-      margin-top: 24px;
-      padding: 0 12px;
+    body.dark .c03-btn-star {
+      border-color: #f5ea77;
+    }
+
+    .c03-btn-star.starred {
+      background: #143529;
+      color: #f5ea77;
+    }
+
+    body.dark .c03-btn-star.starred {
+      background: #f5ea77;
+      color: #143529;
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <header class="poster-header">
+      <div class="brand-block">
+        <div class="brand-logo">Clockenflap</div>
+        <div class="date-sub" id="dateSub">SUNDAY · 6 DEC 2026 · DOORS 1PM</div>
+      </div>
+      <div class="header-actions">
+        <div class="day-switcher" role="group" aria-label="Festival Day">
+          <button class="day-btn" data-day="1" type="button">D1</button>
+          <button class="day-btn" data-day="2" type="button">D2</button>
+          <button class="day-btn active" data-day="3" type="button">D3</button>
+        </div>
+        <button class="hamburger-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </header>
 
-  <header class="hero">
-    <div class="hero-top">
-      <div class="brand">Clockenflap</div>
-      <div class="date-badge">
-        SUNDAY SCHEDULE · 6 DEC 2026
-        <span>星期日演出時間表 · DOORS 1PM</span>
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="menu-panel" id="menuPanel" role="menu">
+      <div class="menu-section">
+        <div class="menu-label">Sort</div>
+        <div class="icon-pair">
+          <button class="icon-opt" data-sort="earliest" type="button" title="Earliest First (13:00 → 23:00)" aria-label="Earliest First">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </button>
+          <button class="icon-opt" data-sort="latest" type="button" title="Latest First (23:00 → 13:00)" aria-label="Latest First">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-label">Grid Pivot</div>
+        <div class="icon-pair">
+          <button class="icon-opt" data-layout="grid" type="button" title="Stage Columns" aria-label="Stage Columns">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <button class="icon-opt" data-layout="gantt" type="button" title="Gantt Rows" aria-label="Gantt Rows">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="4" rx="1"/><rect x="8" y="10" width="12" height="4" rx="1"/><rect x="4" y="16" width="14" height="4" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-label">Theme</div>
+        <div class="icon-pair">
+          <button class="icon-opt" data-theme="light" type="button" title="Light Mode" aria-label="Light Mode">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button class="icon-opt" data-theme="dark" type="button" title="Dark Mode" aria-label="Dark Mode">
+            <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="hero-meta">
-      <div class="clock-pill" id="clockPill">
-        <span class="live-dot"></span>
-        <span id="clockText">Loading time…</span>
-      </div>
-      <div class="hero-actions">
-        <button class="icon-btn" id="themeBtn" type="button">🌙 Dark</button>
-      </div>
-    </div>
-  </header>
 
-  <nav class="controls">
-    <div class="view-row">
-      <div class="segmented" role="tablist">
-        <button class="seg-btn active" data-view="timeline" type="button">Timeline</button>
-        <button class="seg-btn" data-view="grid" type="button">Stage Grid</button>
-      </div>
-      <button class="my-btn" id="myLineupBtn" type="button">★ My Lineup (<span id="starCount">0</span>)</button>
-    </div>
-    <div class="stage-pills" id="stagePills"></div>
-  </nav>
+    <nav class="controls" id="controlsBar"></nav>
 
-  <main class="main" id="mainContent"></main>
+    <main class="main" id="mainContent"></main>
+  </div>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-sheet" id="modalSheet">
-      <div class="drag-handle"></div>
-      <div class="modal-head">
-        <span class="stage-tag" id="mStage"></span>
-        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">×</button>
+    <div class="c03-modal" id="modalSheet">
+      <div class="c03-top-row">
+        <div class="c03-stage-time">
+          <span class="c03-stage" id="mStage"></span>
+          <span class="c03-time" id="mTime"></span>
+        </div>
+        <button class="c03-close" id="closeModalBtn" type="button" aria-label="Close">×</button>
       </div>
-      <h2 class="modal-artist" id="mName"></h2>
-      <div class="modal-meta" id="mMeta"></div>
-      <div class="facts-box">
-        <div class="facts-label">Quick Intel</div>
-        <ul class="facts-list" id="mFacts"></ul>
-      </div>
-      <div class="modal-cta-row">
-        <a class="btn-ai" id="mAiLink" href="#" target="_blank" rel="noopener noreferrer">
-          <span>✦</span>
-          <span id="mAiLabel">Search in Google AI Mode</span>
+      <h2 class="c03-name" id="mName"></h2>
+      <div class="c03-tags" id="mSubline"></div>
+      <div class="c03-facts" id="mFacts"></div>
+      <div class="c03-actions">
+        <a class="c03-btn-search" id="mSearchLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Google Search</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
-        <button class="btn-star-full" id="mStarBtn" type="button"></button>
+        <button class="c03-btn-star" id="mStarBtn" type="button"></button>
       </div>
     </div>
   </div>
 
   <script>
-    const STAGES = [
-      { id: "harbourflap", name: "Harbourflap Stage", short: "Harbourflap", bg: "var(--st-harbour-bg)", accent: "var(--st-harbour-accent)" },
-      { id: "orbit", name: "Orbit Stage", short: "Orbit", bg: "var(--st-orbit-bg)", accent: "var(--st-orbit-accent)" },
-      { id: "park", name: "Park Stage", short: "Park", bg: "var(--st-park-bg)", accent: "var(--st-park-accent)" },
-      { id: "robot", name: "Robot Stage", short: "Robot", bg: "var(--st-robot-bg)", accent: "var(--st-robot-accent)" },
-      { id: "poly", name: "Poly*Technic", short: "Poly*Technic", bg: "var(--st-poly-bg)", accent: "var(--st-poly-accent)" },
-      { id: "minky", name: "Minky Max", short: "Minky Max", bg: "var(--st-minky-bg)", accent: "var(--st-minky-accent)" }
-    ];
+    const DAYS = {
+      1: { label: "FRIDAY · 4 DEC 2026", acts: [] },
+      2: { label: "SATURDAY · 5 DEC 2026", acts: [] },
+      3: {
+        label: "SUNDAY · 6 DEC 2026 · DOORS 1PM",
+        acts: [
+          { id: "kowloon-k", name: "Kowloon K", stage: "harbourflap", start: "13:15", end: "14:00", origin: "Hong Kong", genre: "Jazz-Funk / Pop",
+            facts: ["Homegrown Hong Kong jazz-funk pop band kicking off Sunday on the main Harbourflap Stage.", "Known for tight horn-and-groove arrangements that bridge classic funk with slick Cantonese & English pop hooks."] },
+          { id: "six60", name: "Six60", stage: "harbourflap", start: "14:45", end: "15:30", origin: "Dunedin, New Zealand", genre: "Roots Rock / Soul-Pop",
+            facts: ["New Zealand's biggest live band—first NZ act ever to headline and sell out Auckland's 50,000-seat Eden Park.", "Formed in 2008 by flatmates in Dunedin (named after their flat's street number, 660 Castle Street), blending reggae, soul, rock, and drum & bass."] },
+          { id: "wu-tiao-ren", name: "五條人 Wu Tiao Ren", stage: "harbourflap", start: "16:30", end: "17:15", origin: "Haifeng, Guangdong", genre: "Folk Rock / Storytelling",
+            facts: ["Cult-favorite Chinese folk-rock duo (Renke & Maotao) famous for singing in their native Haifeng Hokkien dialect.", "Became mainstream sensations in China after 'The Big Band' (樂隊的夏天) while keeping their chaotic, accordion-driven street-poet charm."] },
+          { id: "hyukoh", name: "HYUKOH", stage: "harbourflap", start: "18:00", end: "19:00", origin: "Seoul, South Korea", genre: "Indie Rock / Neo-Soul",
+            facts: ["Led by frontman Oh Hyuk, who grew up partly in China and sings across Korean, English, and Mandarin.", "Redefined Korean indie by fusing melancholic rock with soul grooves—and recently teamed up with Taiwan's Sunset Rollercoaster for the 'AAA' project."] },
+          { id: "slowdive", name: "Slowdive", stage: "harbourflap", start: "19:45", end: "20:45", origin: "Reading, UK", genre: "Shoegaze / Dream Pop",
+            facts: ["Pioneers of 1990s shoegaze whose 1993 album 'Souvlaki' is considered one of the genre's all-time masterpieces.", "After splitting in 1995, they reunited in 2014 to even bigger acclaim, releasing 'everything is alive' in 2023—expect swirling, wall-of-sound guitars at sunset."] },
+          { id: "turnstile", name: "Turnstile", stage: "harbourflap", start: "21:30", end: "22:45", origin: "Baltimore, USA", genre: "Hardcore Punk / Alt-Rock",
+            facts: ["Grammy-nominated Baltimore band that broke hardcore punk wide open with 'GLOW ON', mixing mosh-pit riffs with dreamy synths and funk.", "Notorious for zero-barrier, high-voltage live shows—Sunday night's Harbourflap closer will be loud and kinetic."] },
 
-    const ACTS = [
-      // HARBOURFLAP STAGE
-      {
-        id: "kowloon-k",
-        name: "Kowloon K",
-        stage: "harbourflap",
-        start: "13:15",
-        end: "14:00",
-        origin: "Hong Kong",
-        genre: "Jazz-Funk / Pop",
-        facts: [
-          "Homegrown Hong Kong jazz-funk pop band kicking off Sunday on the main Harbourflap Stage.",
-          "Known for tight horn-and-groove arrangements that bridge classic funk with slick Cantonese & English pop hooks."
-        ]
-      },
-      {
-        id: "six60",
-        name: "Six60",
-        stage: "harbourflap",
-        start: "14:45",
-        end: "15:30",
-        origin: "Dunedin, New Zealand",
-        genre: "Roots Rock / Soul-Pop",
-        facts: [
-          "New Zealand's biggest live band—first NZ act ever to headline and sell out Auckland's 50,000-seat Eden Park.",
-          "Formed in 2008 by flatmates in Dunedin (named after their flat's street number, 660 Castle Street), blending reggae, soul, rock, and drum & bass."
-        ]
-      },
-      {
-        id: "wu-tiao-ren",
-        name: "五條人 Wu Tiao Ren",
-        stage: "harbourflap",
-        start: "16:30",
-        end: "17:15",
-        origin: "Haifeng, Guangdong",
-        genre: "Folk Rock / Storytelling",
-        facts: [
-          "Cult-favorite Chinese folk-rock duo (Renke & Maotao) famous for singing in their native Haifeng Hokkien dialect.",
-          "Became mainstream sensations in China after 'The Big Band' (樂隊的夏天) while keeping their chaotic, accordion-driven street-poet charm."
-        ]
-      },
-      {
-        id: "hyukoh",
-        name: "HYUKOH",
-        stage: "harbourflap",
-        start: "18:00",
-        end: "19:00",
-        origin: "Seoul, South Korea",
-        genre: "Indie Rock / Neo-Soul",
-        facts: [
-          "Led by frontman Oh Hyuk, who grew up partly in China and sings across Korean, English, and Mandarin.",
-          "Redefined Korean indie by fusing melancholic rock with soul grooves—and recently teamed up with Taiwan's Sunset Rollercoaster for the 'AAA' project."
-        ]
-      },
-      {
-        id: "slowdive",
-        name: "Slowdive",
-        stage: "harbourflap",
-        start: "19:45",
-        end: "20:45",
-        origin: "Reading, UK",
-        genre: "Shoegaze / Dream Pop",
-        facts: [
-          "Pioneers of 1990s shoegaze whose 1993 album 'Souvlaki' is considered one of the genre's all-time masterpieces.",
-          "After splitting in 1995, they reunited in 2014 to even bigger acclaim, releasing 'everything is alive' in 2023—expect swirling, wall-of-sound guitars at sunset."
-        ]
-      },
-      {
-        id: "turnstile",
-        name: "Turnstile",
-        stage: "harbourflap",
-        start: "21:30",
-        end: "22:45",
-        origin: "Baltimore, USA",
-        genre: "Hardcore Punk / Alt-Rock",
-        facts: [
-          "Grammy-nominated Baltimore band that broke hardcore punk wide open with 'GLOW ON', mixing mosh-pit riffs with dreamy synths and funk.",
-          "Notorious for zero-barrier, high-voltage live shows—Sunday night's Harbourflap closer will be loud and kinetic."
-        ]
-      },
+          { id: "copak", name: "COPAK", stage: "orbit", start: "14:00", end: "14:45", origin: "Hong Kong", genre: "Indie-Pop / Synth-Pop",
+            facts: ["Trio (Wing, Billy, TszChing) known for sun-drenched, retro-futuristic synth-pop.", "Won Grand Prize at the Ear Up Music Festival, played Busan International Rock Festival, and opened for PREP."] },
+          { id: "daniela-andrade", name: "Daniela Andrade", stage: "orbit", start: "15:30", end: "16:15", origin: "Honduran-Canadian", genre: "Alt-R&B / Indie Folk",
+            facts: ["First broke out with intimate acoustic YouTube covers before evolving into lush, bilingual (English/Spanish) alt-R&B.", "Her stripped-back cover of 'La Vie En Rose' has racked up tens of millions of streams—expect warm vocals and dreamy grooves."] },
+          { id: "domi-jd-beck", name: "DOMi & JD BECK", stage: "orbit", start: "17:00", end: "18:00", origin: "France & USA", genre: "Jazz Fusion / Hip-Hop",
+            facts: ["20-something virtuoso duo—French keyboardist DOMi Louna and Texas drummer JD Beck—signed to Anderson .Paak's label.", "Grammy-nominated for Best New Artist; they play jaw-droppingly fast, hyper-syncopated jazz-funk with deadpan humor."] },
+          { id: "digable-planets", name: "Digable Planets", stage: "orbit", start: "18:45", end: "19:45", origin: "Brooklyn, USA", genre: "Jazz Rap / 90s Hip-Hop",
+            facts: ["Grammy-winning 1990s jazz-rap legends (Butterfly, Ladybug Mecca, Doodlebug) behind the timeless classic 'Rebirth of Slick (Cool Like Dat)'.", "Their 1994 follow-up 'Blowout Comb' is hailed as a landmark of politically conscious, live-instrumentation hip-hop."] },
+          { id: "jesus-mary-chain", name: "The Jesus and Mary Chain", stage: "orbit", start: "20:45", end: "21:45", origin: "East Kilbride, Scotland", genre: "Noise Pop / Post-Punk",
+            facts: ["Brothers Jim and William Reid invented noise-pop in 1985 with 'Psychocandy'—sweet 60s girl-group melodies buried under screeching guitar feedback.", "A foundational influence on shoegaze (including Slowdive, playing right before them on Harbourflap!)."] },
 
-      // ORBIT STAGE
-      {
-        id: "copak",
-        name: "COPAK",
-        stage: "orbit",
-        start: "14:00",
-        end: "14:45",
-        origin: "Hong Kong",
-        genre: "Indie-Pop / Synth-Pop",
-        facts: [
-          "Trio (Wing, Billy, TszChing) known for sun-drenched, retro-futuristic synth-pop.",
-          "Won Grand Prize at the Ear Up Music Festival, played Busan International Rock Festival, and opened for PREP."
-        ]
-      },
-      {
-        id: "daniela-andrade",
-        name: "Daniela Andrade",
-        stage: "orbit",
-        start: "15:30",
-        end: "16:15",
-        origin: "Honduran-Canadian",
-        genre: "Alt-R&B / Indie Folk",
-        facts: [
-          "First broke out with intimate acoustic YouTube covers before evolving into lush, bilingual (English/Spanish) alt-R&B.",
-          "Her stripped-back cover of 'La Vie En Rose' has racked up tens of millions of streams—expect warm vocals and dreamy grooves."
-        ]
-      },
-      {
-        id: "domi-jd-beck",
-        name: "DOMi & JD BECK",
-        stage: "orbit",
-        start: "17:00",
-        end: "18:00",
-        origin: "France & USA",
-        genre: "Jazz Fusion / Hip-Hop",
-        facts: [
-          "20-something virtuoso duo—French keyboardist DOMi Louna and Texas drummer JD Beck—signed to Anderson .Paak's label.",
-          "Grammy-nominated for Best New Artist; they play jaw-droppingly fast, hyper-syncopated jazz-funk with deadpan humor."
-        ]
-      },
-      {
-        id: "digable-planets",
-        name: "Digable Planets",
-        stage: "orbit",
-        start: "18:45",
-        end: "19:45",
-        origin: "Brooklyn, USA",
-        genre: "Jazz Rap / 90s Hip-Hop",
-        facts: [
-          "Grammy-winning 1990s jazz-rap legends (Butterfly, Ladybug Mecca, Doodlebug) behind the timeless classic 'Rebirth of Slick (Cool Like Dat)'.",
-          "Their 1994 follow-up 'Blowout Comb' is hailed as a landmark of politically conscious, live-instrumentation hip-hop."
-        ]
-      },
-      {
-        id: "jesus-mary-chain",
-        name: "The Jesus and Mary Chain",
-        stage: "orbit",
-        start: "20:45",
-        end: "21:45",
-        origin: "East Kilbride, Scotland",
-        genre: "Noise Pop / Post-Punk",
-        facts: [
-          "Brothers Jim and William Reid invented noise-pop in 1985 with 'Psychocandy'—sweet 60s girl-group melodies buried under screeching guitar feedback.",
-          "A foundational influence on shoegaze (including Slowdive, playing right before them on Harbourflap!)."
-        ]
-      },
+          { id: "yrock", name: "YROCK", stage: "park", start: "13:15", end: "14:00", origin: "Hong Kong", genre: "Youth Rock Showcase",
+            facts: ["Hong Kong's flagship youth music showcase & Battle of the Bands platform, spotlighting emerging young local acts.", "A great chance to catch the next wave of HK student and indie bands on a major festival stage."] },
+          { id: "midnight-cowboy", name: "Midnight Cowboy", stage: "park", start: "15:00", end: "15:45", origin: "Hong Kong", genre: "Indie / Post-Punk",
+            facts: ["Buzzy Hong Kong post-punk trio uniting experimental singer-songwriter Olivier Cong, filmmaker-bassist Benson Koo, and Travis Leung.", "Known for poetic, freewheeling arrangements—including material paying tribute to Hong Kong poet Yum Kong (Yam Gong)."] },
+          { id: "room307", name: "Room307", stage: "park", start: "16:15", end: "17:00", origin: "Hong Kong", genre: "Bedroom Pop / Dream Pop",
+            facts: ["Lo-fi bedroom pop project of Hong Kong musician Alok Leung, named after the actual room where he started recording.", "Combines hazy 80s synths, jangly guitars, and laid-back Cantonese/English vocals."] },
+          { id: "brekky-boy", name: "Brekky Boy", stage: "park", start: "17:45", end: "18:30", origin: "Sydney, Australia", genre: "Jazz-Rock / Piano Trio",
+            facts: ["High-energy Sydney instrumental trio led by pianist Taylor Davis, mixing cinematic jazz with rock & electronic dynamics.", "Montreux Jazz Festival alumni who turn acoustic piano-bass-drums into a festival-sized rave."] },
+          { id: "jane-remover", name: "Jane Remover", stage: "park", start: "19:15", end: "20:00", origin: "New Jersey, USA", genre: "Hyperpop / Shoegaze / Noise",
+            facts: ["Cult Gen-Z producer and multi-instrumentalist who helped pioneer 'dariacore' before pivoting into explosive shoegaze and noise rock.", "Expect maximalist walls of distorted guitars, glitchy electronics, and raw cathartic energy."] },
+          { id: "kollin", name: "Kollin", stage: "park", start: "20:45", end: "22:15", origin: "Hong Kong", genre: "Electronic / Bass Selector",
+            facts: ["Hong Kong electronic selector closing out Park Stage with a 90-minute late-night set.", "Known in the local club circuit for deep, bass-heavy rhythms and forward-thinking electronic selections."] },
 
-      // PARK STAGE
-      {
-        id: "yrock",
-        name: "YROCK",
-        stage: "park",
-        start: "13:15",
-        end: "14:00",
-        origin: "Hong Kong",
-        genre: "Youth Rock Showcase",
-        facts: [
-          "Hong Kong's flagship youth music showcase & Battle of the Bands platform, spotlighting emerging young local acts.",
-          "A great chance to catch the next wave of HK student and indie bands on a major festival stage."
-        ]
-      },
-      {
-        id: "midnight-cowboy",
-        name: "Midnight Cowboy",
-        stage: "park",
-        start: "15:00",
-        end: "15:45",
-        origin: "Hong Kong",
-        genre: "Indie / Post-Punk",
-        facts: [
-          "Buzzy Hong Kong post-punk trio uniting experimental singer-songwriter Olivier Cong, filmmaker-bassist Benson Koo, and Travis Leung.",
-          "Known for poetic, freewheeling arrangements—including material paying tribute to Hong Kong poet Yum Kong (Yam Gong)."
-        ]
-      },
-      {
-        id: "room307",
-        name: "Room307",
-        stage: "park",
-        start: "16:15",
-        end: "17:00",
-        origin: "Hong Kong",
-        genre: "Bedroom Pop / Dream Pop",
-        facts: [
-          "Lo-fi bedroom pop project of Hong Kong musician Alok Leung, named after the actual room where he started recording.",
-          "Combines hazy 80s synths, jangly guitars, and laid-back Cantonese/English vocals."
-        ]
-      },
-      {
-        id: "brekky-boy",
-        name: "Brekky Boy",
-        stage: "park",
-        start: "17:45",
-        end: "18:30",
-        origin: "Sydney, Australia",
-        genre: "Jazz-Rock / Piano Trio",
-        facts: [
-          "High-energy Sydney instrumental trio led by pianist Taylor Davis, mixing cinematic jazz with rock & electronic dynamics.",
-          "Montreux Jazz Festival alumni who turn acoustic piano-bass-drums into a festival-sized rave."
-        ]
-      },
-      {
-        id: "jane-remover",
-        name: "Jane Remover",
-        stage: "park",
-        start: "19:15",
-        end: "20:00",
-        origin: "New Jersey, USA",
-        genre: "Hyperpop / Shoegaze / Noise",
-        facts: [
-          "Cult Gen-Z producer and multi-instrumentalist who helped pioneer 'dariacore' before pivoting into explosive shoegaze and noise rock.",
-          "Expect maximalist walls of distorted guitars, glitchy electronics, and raw cathartic energy."
-        ]
-      },
-      {
-        id: "kollin",
-        name: "Kollin",
-        stage: "park",
-        start: "20:45",
-        end: "22:15",
-        origin: "Hong Kong",
-        genre: "Electronic / Bass Selector",
-        facts: [
-          "Hong Kong electronic selector closing out Park Stage with a 90-minute late-night set.",
-          "Known in the local club circuit for deep, bass-heavy rhythms and forward-thinking electronic selections."
-        ]
-      },
+          { id: "elektro-mull", name: "Elektro Müll", stage: "robot", start: "17:00", end: "17:45", origin: "Hong Kong", genre: "Electronic / Leftfield",
+            facts: ["Hong Kong underground electronic act performing right after the Robot Stage family programming wraps.", "Regularly pops up at boutique local festivals like Lantau Live as well as HK's indie electronic circuit."] },
+          { id: "kevin-poon", name: "Kevin Poon (DJ Set)", stage: "robot", start: "18:00", end: "19:30", origin: "Hong Kong", genre: "Hip-Hop / Club / Eclectic",
+            facts: ["Hong Kong streetwear & creative powerhouse—co-founder of CLOT (with Edison Chen) and founder of WOAW Gallery.", "Brings deep crate-digging taste across hip-hop, R&B, and club classics to a 90-minute sunset DJ set."] },
+          { id: "smileyworld", name: "Smileyworld", stage: "robot", start: "19:30", end: "20:30", origin: "Hong Kong", genre: "Electronic / Club",
+            facts: ["Prime-time evening electronic set on the Robot Stage.", "Part of Clockenflap's curated Robot Stage lineup showcasing underground dance and selector culture."] },
+          { id: "fingergap", name: "Fingergap", stage: "robot", start: "20:30", end: "21:30", origin: "Hong Kong", genre: "Underground Electronic / Beats",
+            facts: ["Hong Kong electronic producer and selector affiliated with local underground imprint Holunjeng Records.", "Frequent fixture on Eaton Radio and HK's alternative club circuit."] },
+          { id: "heavy-hk-sound", name: "Heavy HK Sound", stage: "robot", start: "21:30", end: "22:30", origin: "Hong Kong", genre: "Reggae / Dub / Sound System",
+            facts: ["Hong Kong's pioneering reggae and dub collective, famous for bringing authentic heavy bass sound-system culture to the city.", "Expect deep sub-bass, dub plates, and celebratory Sunday-night energy to close Robot Stage."] },
 
-      // ROBOT STAGE
-      {
-        id: "elektro-mull",
-        name: "Elektro Müll",
-        stage: "robot",
-        start: "17:00",
-        end: "17:45",
-        origin: "Hong Kong",
-        genre: "Electronic / Leftfield",
-        facts: [
-          "Hong Kong underground electronic act performing right after the Robot Stage family programming wraps.",
-          "Regularly pops up at boutique local festivals like Lantau Live as well as HK's indie electronic circuit."
-        ]
-      },
-      {
-        id: "kevin-poon",
-        name: "Kevin Poon (DJ Set)",
-        stage: "robot",
-        start: "18:00",
-        end: "19:30",
-        origin: "Hong Kong",
-        genre: "Hip-Hop / Club / Eclectic",
-        facts: [
-          "Hong Kong streetwear & creative powerhouse—co-founder of CLOT (with Edison Chen) and founder of WOAW Gallery.",
-          "Brings deep crate-digging taste across hip-hop, R&B, and club classics to a 90-minute sunset DJ set."
-        ]
-      },
-      {
-        id: "smileyworld",
-        name: "Smileyworld",
-        stage: "robot",
-        start: "19:30",
-        end: "20:30",
-        origin: "Hong Kong",
-        genre: "Electronic / Club",
-        facts: [
-          "Prime-time evening electronic set on the Robot Stage.",
-          "Part of Clockenflap's curated Robot Stage lineup showcasing underground dance and selector culture."
-        ]
-      },
-      {
-        id: "fingergap",
-        name: "Fingergap",
-        stage: "robot",
-        start: "20:30",
-        end: "21:30",
-        origin: "Hong Kong",
-        genre: "Underground Electronic / Beats",
-        facts: [
-          "Hong Kong electronic producer and selector affiliated with local underground imprint Holunjeng Records.",
-          "Frequent fixture on Eaton Radio and HK's alternative club circuit."
-        ]
-      },
-      {
-        id: "heavy-hk-sound",
-        name: "Heavy HK Sound",
-        stage: "robot",
-        start: "21:30",
-        end: "22:30",
-        origin: "Hong Kong",
-        genre: "Reggae / Dub / Sound System",
-        facts: [
-          "Hong Kong's pioneering reggae and dub collective, famous for bringing authentic heavy bass sound-system culture to the city.",
-          "Expect deep sub-bass, dub plates, and celebratory Sunday-night energy to close Robot Stage."
-        ]
-      },
+          { id: "jonas-nelson", name: "Jonas & Nelson", stage: "poly", start: "18:00", end: "19:00", origin: "Hong Kong", genre: "Experimental Jazz / Live Duo",
+            facts: ["Live instrumental collaboration between Berklee-trained saxophonist Jonas Cho and experimental double bassist Nelson Fung.", "Known for bridging improvised jazz and club acoustics in Hong Kong underground spaces like 宀 (Mihn) Club."] },
+          { id: "immortal-human-machine", name: "Immortal Human Machine", stage: "poly", start: "19:00", end: "20:00", origin: "Hong Kong", genre: "Experimental / Electronic",
+            facts: ["Underground experimental electronic project featured on independent HK music podcasts and Poly*Technic showcases.", "Explores textured, machine-driven rhythms and atmospheric synth work."] },
+          { id: "loisey", name: "Loisey", stage: "poly", start: "20:00", end: "21:00", origin: "Hong Kong", genre: "Cross-Genre / Electronic",
+            facts: ["Hong Kong artist known for cross-genre electronic and audio-visual collaborative sets across the local indie scene.", "Takes the 8 PM prime slot on Poly*Technic."] },
+          { id: "polypumpkins", name: "Polypumpkins", stage: "poly", start: "21:00", end: "22:00", origin: "Hong Kong", genre: "Modular Synth / Electronic",
+            facts: ["Modular-synth and hardware electronic act known for dreamy, tactile tracks like 'Island Memories'.", "Closes out the Poly*Technic stage with live synthesizer textures."] },
 
-      // POLY*TECHNIC
-      {
-        id: "jonas-nelson",
-        name: "Jonas & Nelson",
-        stage: "poly",
-        start: "18:00",
-        end: "19:00",
-        origin: "Hong Kong",
-        genre: "Experimental Jazz / Live Duo",
-        facts: [
-          "Live instrumental collaboration between Berklee-trained saxophonist Jonas Cho and experimental double bassist Nelson Fung.",
-          "Known for bridging improvised jazz and club acoustics in Hong Kong underground spaces like 宀 (Mihn) Club."
-        ]
-      },
-      {
-        id: "immortal-human-machine",
-        name: "Immortal Human Machine",
-        stage: "poly",
-        start: "19:00",
-        end: "20:00",
-        origin: "Hong Kong",
-        genre: "Experimental / Electronic",
-        facts: [
-          "Underground experimental electronic project featured on independent HK music podcasts and Poly*Technic showcases.",
-          "Explores textured, machine-driven rhythms and atmospheric synth work."
-        ]
-      },
-      {
-        id: "loisey",
-        name: "Loisey",
-        stage: "poly",
-        start: "20:00",
-        end: "21:00",
-        origin: "Hong Kong",
-        genre: "Cross-Genre / Electronic",
-        facts: [
-          "Hong Kong artist known for cross-genre electronic and audio-visual collaborative sets across the local indie scene.",
-          "Takes the 8 PM prime slot on Poly*Technic."
-        ]
-      },
-      {
-        id: "polypumpkins",
-        name: "Polypumpkins",
-        stage: "poly",
-        start: "21:00",
-        end: "22:00",
-        origin: "Hong Kong",
-        genre: "Modular Synth / Electronic",
-        facts: [
-          "Modular-synth and hardware electronic act known for dreamy, tactile tracks like 'Island Memories'.",
-          "Closes out the Poly*Technic stage with live synthesizer textures."
-        ]
-      },
-
-      // MINKY MAX
-      {
-        id: "who-said-im-a-dj",
-        name: "Who Said I'm a DJ?",
-        stage: "minky",
-        start: "14:00",
-        end: "14:45",
-        origin: "Hong Kong",
-        genre: "Selector / Eclectic",
-        facts: [
-          "Opens the Minky Max stage on Sunday afternoon with a playful, tongue-in-cheek moniker.",
-          "Expect an unpretentious, genre-hopping afternoon warm-up set."
-        ]
-      },
-      {
-        id: "katagyal",
-        name: "Katagyal",
-        stage: "minky",
-        start: "15:30",
-        end: "16:30",
-        origin: "Hong Kong",
-        genre: "Jungle / Footwork / Techno",
-        facts: [
-          "Multi-genre Hong Kong DJ (Möth Agency / Robot) known for high-energy sets spanning jungle, footwork, afro-electronica, and techno.",
-          "One of the standout names in HK's contemporary underground club scene."
-        ]
-      },
-      {
-        id: "jezzy",
-        name: "Jezzy",
-        stage: "minky",
-        start: "17:15",
-        end: "18:00",
-        origin: "Hong Kong",
-        genre: "Club / Electronic",
-        facts: [
-          "Takes over the Minky Max booth for a golden-hour 45-minute set.",
-          "Part of the local selector lineup curating Minky Max's Sunday dancefloor."
-        ]
-      },
-      {
-        id: "jay-pelmet",
-        name: "Jay Pelmet (Robot)",
-        stage: "minky",
-        start: "19:00",
-        end: "19:45",
-        origin: "Hong Kong",
-        genre: "House / Techno",
-        facts: [
-          "Veteran Hong Kong selector and co-founder of Robot—one of the city's pioneering house and techno platforms.",
-          "A longtime Clockenflap regular who knows exactly how to work a harbourfront crowd."
-        ]
-      },
-      {
-        id: "diamond",
-        name: "Diamond",
-        stage: "minky",
-        start: "20:45",
-        end: "21:30",
-        origin: "Hong Kong",
-        genre: "Club / Electronic",
-        facts: [
-          "Closes out the Minky Max stage on Sunday night.",
-          "Brings late-evening club energy right alongside the final Harbourflap & Orbit headliners."
+          { id: "who-said-im-a-dj", name: "Who Said I'm a DJ?", stage: "minky", start: "14:00", end: "14:45", origin: "Hong Kong", genre: "Selector / Eclectic",
+            facts: ["Opens the Minky Max stage on Sunday afternoon with a playful, tongue-in-cheek moniker.", "Expect an unpretentious, genre-hopping afternoon warm-up set."] },
+          { id: "katagyal", name: "Katagyal", stage: "minky", start: "15:30", end: "16:30", origin: "Hong Kong", genre: "Jungle / Footwork / Techno",
+            facts: ["Multi-genre Hong Kong DJ (Möth Agency / Robot) known for high-energy sets spanning jungle, footwork, afro-electronica, and techno.", "One of the standout names in HK's contemporary underground club scene."] },
+          { id: "jezzy", name: "Jezzy", stage: "minky", start: "17:15", end: "18:00", origin: "Hong Kong", genre: "Club / Electronic",
+            facts: ["Takes over the Minky Max booth for a golden-hour 45-minute set.", "Part of the local selector lineup curating Minky Max's Sunday dancefloor."] },
+          { id: "jay-pelmet", name: "Jay Pelmet (Robot)", stage: "minky", start: "19:00", end: "19:45", origin: "Hong Kong", genre: "House / Techno",
+            facts: ["Veteran Hong Kong selector and co-founder of Robot—one of the city's pioneering house and techno platforms.", "A longtime Clockenflap regular who knows exactly how to work a harbourfront crowd."] },
+          { id: "diamond", name: "Diamond", stage: "minky", start: "20:45", end: "21:30", origin: "Hong Kong", genre: "Club / Electronic",
+            facts: ["Closes out the Minky Max stage on Sunday night.", "Brings late-evening club energy right alongside the final Harbourflap & Orbit headliners."] }
         ]
       }
+    };
+
+    const STAGES = [
+      { id: "harbourflap", name: "Harbourflap Stage", short: "Harbourflap", bg: "var(--tile-yellow)" },
+      { id: "orbit", name: "Orbit Stage", short: "Orbit", bg: "var(--tile-pink)" },
+      { id: "park", name: "Park Stage", short: "Park", bg: "var(--tile-mint)" },
+      { id: "robot", name: "Robot Stage", short: "Robot", bg: "var(--tile-yellow)" },
+      { id: "poly", name: "Poly*Technic", short: "Poly*Technic", bg: "var(--tile-pink)" },
+      { id: "minky", name: "Minky Max", short: "Minky Max", bg: "var(--tile-mint)" }
     ];
 
-    // Helpers
+    const stageMap = Object.fromEntries(STAGES.map(s => [s.id, s]));
     const toMins = (hhmm) => {
       const [h, m] = hhmm.split(":").map(Number);
       return h * 60 + m;
     };
 
-    const stageMap = Object.fromEntries(STAGES.map(s => [s.id, s]));
-
-    // State
     let state = {
-      view: "timeline", // 'timeline' | 'grid'
+      day: Number(localStorage.getItem("cf26_v6_day") || 3),
+      layout: localStorage.getItem("cf26_v6_layout") || "grid",
+      sort: localStorage.getItem("cf26_v6_sort") || "earliest",
       stageFilter: "all",
       onlyMyLineup: false,
       stars: JSON.parse(localStorage.getItem("cf26_sun_stars") || "[]"),
@@ -1314,68 +1079,98 @@
       activeActId: null
     };
 
-    if (state.dark) document.body.classList.add("dark");
-    document.getElementById("themeBtn").textContent = state.dark ? "☀️ Light" : "🌙 Dark";
+    if (!["earliest", "latest"].includes(state.sort)) state.sort = "earliest";
+    if (!DAYS[state.day]) state.day = 3;
 
-    function saveStars() {
-      localStorage.setItem("cf26_sun_stars", JSON.stringify(state.stars));
-      document.getElementById("starCount").textContent = state.stars.length;
+    function applyTheme() {
+      document.body.classList.toggle("dark", state.dark);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = state.dark ? "#0d1f18" : "#f5ea77";
     }
+    applyTheme();
 
-    function toggleStar(id, e) {
-      if (e) e.stopPropagation();
-      if (state.stars.includes(id)) {
-        state.stars = state.stars.filter(x => x !== id);
-      } else {
-        state.stars.push(id);
-      }
-      saveStars();
-      render();
-      if (state.activeActId === id) updateModalStarBtn(id);
-    }
-
-    function getFestivalNowMins() {
+    function getNowMins() {
       const now = new Date();
-      // If it's Dec 6, 2026 (or any day for live testing), use local time of day
       return now.getHours() * 60 + now.getMinutes();
     }
 
-    function isFestivalDay() {
-      const now = new Date();
-      return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 6;
-    }
-
     function getActStatus(act, nowMins) {
-      if (!isFestivalDay()) return "upcoming";
+      if (nowMins < 13 * 60) return "upcoming";
       const s = toMins(act.start);
       const e = toMins(act.end);
-      if (nowMins >= s && nowMins < e) return "live";
       if (nowMins >= e) return "past";
-      if (s - nowMins <= 45) return "next";
+      if (nowMins >= s && nowMins < e) return "live";
       return "upcoming";
     }
 
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const label = isFestivalDay() ? `Today · ${hh}:${mm}` : `Sun 6 Dec · ${hh}:${mm}`;
-      document.getElementById("clockText").textContent = label;
+    function getOrderedHours() {
+      const base = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+      return state.sort === "latest" ? [...base].reverse() : base;
     }
 
-    function renderStagePills() {
-      const container = document.getElementById("stagePills");
-      const pills = [
-        `<button class="stage-pill ${state.stageFilter === "all" ? "active" : ""}" data-stage="all" type="button">All Stages</button>`,
-        ...STAGES.map(s => `
+    function minsToPos(mins, orderedHours, pxPerHour) {
+      const pxPerMin = pxPerHour / 60;
+      if (state.sort === "latest") {
+        return (23 * 60 - mins) * pxPerMin;
+      }
+      const hr = Math.floor(mins / 60);
+      const minInHr = mins - hr * 60;
+      const idx = orderedHours.indexOf(hr);
+      if (idx === -1) {
+        if (hr === 23) return orderedHours.length * pxPerHour;
+        return 0;
+      }
+      return idx * pxPerHour + minInHr * pxPerMin;
+    }
+
+    function getSpanRect(startMins, endMins, orderedHours, pxPerHour) {
+      if (state.sort === "latest") {
+        const pos = minsToPos(endMins, orderedHours, pxPerHour);
+        const size = (endMins - startMins) * (pxPerHour / 60);
+        return { pos, size };
+      }
+      const pos = minsToPos(startMins, orderedHours, pxPerHour);
+      const size = (endMins - startMins) * (pxPerHour / 60);
+      return { pos, size };
+    }
+
+    function updateHeaderAndMenuUI() {
+      document.getElementById("dateSub").textContent = DAYS[state.day].label;
+
+      document.querySelectorAll(".day-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.day) === state.day);
+      });
+
+      document.querySelectorAll("[data-sort]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sort === state.sort);
+      });
+      document.querySelectorAll("[data-layout]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.layout === state.layout);
+      });
+      document.querySelectorAll("[data-theme]").forEach(btn => {
+        btn.classList.toggle("active", (btn.dataset.theme === "dark") === state.dark);
+      });
+    }
+
+    function renderControls() {
+      const bar = document.getElementById("controlsBar");
+      bar.innerHTML = `
+        <button class="my-btn ${state.onlyMyLineup ? "active" : ""}" id="myLineupBtn" type="button">★ My Lineup (${state.stars.length})</button>
+        <button class="stage-pill ${state.stageFilter === "all" ? "active" : ""}" data-stage="all" type="button">All Stages</button>
+        ${STAGES.map(s => `
           <button class="stage-pill ${state.stageFilter === s.id ? "active" : ""}" data-stage="${s.id}" type="button">
-            <span class="dot" style="background:${s.bg}; border: 1px solid rgba(0,0,0,0.2)"></span>
+            <span class="dot" style="background:${s.bg}; border: 1px solid rgba(20,53,41,0.3)"></span>
             ${s.short}
           </button>
-        `)
-      ];
-      container.innerHTML = pills.join("");
-      container.querySelectorAll(".stage-pill").forEach(btn => {
+        `).join("")}
+      `;
+
+      document.getElementById("myLineupBtn").addEventListener("click", () => {
+        state.onlyMyLineup = !state.onlyMyLineup;
+        render();
+      });
+
+      bar.querySelectorAll(".stage-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           state.stageFilter = btn.dataset.stage;
           render();
@@ -1383,213 +1178,188 @@
       });
     }
 
-    function findClashes(acts) {
-      const starred = acts.filter(a => state.stars.includes(a.id)).sort((a, b) => toMins(a.start) - toMins(b.start));
-      const clashes = [];
-      for (let i = 0; i < starred.length; i++) {
-        for (let j = i + 1; j < starred.length; j++) {
-          if (toMins(starred[j].start) < toMins(starred[i].end)) {
-            clashes.push(`${starred[i].name} & ${starred[j].name}`);
-          }
-        }
-      }
-      return clashes;
-    }
+    function renderVerticalGrid(acts, nowMins, orderedHours, stagesToShow) {
+      const pxPerHour = 88;
+      const totalHeight = orderedHours.length * pxPerHour;
 
-    function renderTimeline(nowMins) {
-      let filtered = ACTS.filter(a => {
-        if (state.stageFilter !== "all" && a.stage !== state.stageFilter) return false;
-        if (state.onlyMyLineup && !state.stars.includes(a.id)) return false;
-        return true;
-      });
-
-      filtered.sort((a, b) => toMins(a.start) - toMins(b.start));
-
-      let html = "";
-
-      // Now / Up Next Banner on festival day
-      if (isFestivalDay() && !state.onlyMyLineup) {
-        const liveActs = ACTS.filter(a => getActStatus(a, nowMins) === "live");
-        const nextActs = ACTS.filter(a => getActStatus(a, nowMins) === "next");
-        const spotlight = liveActs.length ? liveActs : nextActs;
-        if (spotlight.length) {
-          const title = liveActs.length ? "Playing Right Now" : "Starting Soon";
-          html += `
-            <div class="now-banner">
-              <div class="now-banner-title">
-                <span>● ${title}</span>
-              </div>
-              <div class="now-chips">
-                ${spotlight.map(a => `
-                  <div class="now-chip" data-open="${a.id}">
-                    <div class="now-chip-name">${a.name}</div>
-                    <div class="now-chip-meta">${stageMap[a.stage].short} · ${a.start}–${a.end}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      if (state.onlyMyLineup) {
-        const clashes = findClashes(ACTS);
-        if (clashes.length) {
-          html += `<div class="clash-alert">⚠️ Schedule overlap: ${clashes.join(" · ")}</div>`;
-        }
-      }
-
-      if (!filtered.length) {
-        html += `<div class="empty-state">${state.onlyMyLineup ? "Tap ★ on any artist tile to build your Sunday lineup." : "No sets match this filter."}</div>`;
-        return html;
-      }
-
-      // Group by start hour
-      const groups = {};
-      filtered.forEach(a => {
-        const hour = a.start.slice(0, 2) + ":00";
-        if (!groups[hour]) groups[hour] = [];
-        groups[hour].push(a);
-      });
-
-      Object.keys(groups).sort().forEach(hour => {
-        html += `<section class="time-group"><div class="time-header">${hour}</div><div class="card-grid">`;
-        groups[hour].forEach(a => {
-          const st = stageMap[a.stage];
-          const status = getActStatus(a, nowMins);
-          const isStarred = state.stars.includes(a.id);
-          html += `
-            <article class="artist-card ${status}" data-open="${a.id}">
-              <div class="card-top">
-                <span class="stage-tag" style="background:${st.bg}">${st.name}</span>
-                <div class="card-actions">
-                  ${status === "live" ? `<span class="status-pill">LIVE</span>` : ""}
-                  ${status === "next" ? `<span class="status-pill" style="background:#FEF3C7;color:#92400E">SOON</span>` : ""}
-                  <button class="star-btn ${isStarred ? "starred" : ""}" data-star="${a.id}" type="button" aria-label="Save artist">${isStarred ? "★" : "☆"}</button>
-                </div>
-              </div>
-              <div class="card-title">${a.name}</div>
-              <div class="card-sub">
-                <span>🕒 ${a.start} – ${a.end}</span>
-                <span>${a.origin} · ${a.genre}</span>
-              </div>
-              <div class="card-hook">${a.facts[0]}</div>
-            </article>
-          `;
-        });
-        html += `</div></section>`;
-      });
-
-      return html;
-    }
-
-    function renderGrid(nowMins) {
-      const startHour = 13;
-      const endHour = 23;
-      const pxPerMin = 68 / 60;
-      const baseMins = startHour * 60;
-
-      const hours = [];
-      for (let h = startHour; h < endHour; h++) {
-        hours.push(`<div class="pg-hour">${String(h).padStart(2, "0")}:00</div>`);
-      }
-
-      const stagesToShow = state.stageFilter === "all" ? STAGES : STAGES.filter(s => s.id === state.stageFilter);
+      const hourLabels = orderedHours.map(h => {
+        const label = state.sort === "latest"
+          ? `${String(h + 1).padStart(2, "0")}:00`
+          : `${String(h).padStart(2, "0")}:00`;
+        return `<div class="pg-hour">${label}</div>`;
+      }).join("");
 
       let nowLineHtml = "";
-      if (isFestivalDay() && nowMins >= baseMins && nowMins <= endHour * 60) {
-        const top = (nowMins - baseMins) * pxPerMin;
+      if (nowMins >= 13 * 60 && nowMins <= 23 * 60) {
+        const top = minsToPos(nowMins, orderedHours, pxPerHour);
         nowLineHtml = `<div class="pg-now-line" style="top:${top}px"></div>`;
       }
 
       const stageCols = stagesToShow.map(st => {
-        const stageActs = ACTS.filter(a => a.stage === st.id && (!state.onlyMyLineup || state.stars.includes(a.id)));
+        const stageActs = acts.filter(a => a.stage === st.id && (!state.onlyMyLineup || state.stars.includes(a.id)));
         let tiles = stageActs.map(a => {
-          const top = (toMins(a.start) - baseMins) * pxPerMin;
-          const height = Math.max(28, (toMins(a.end) - toMins(a.start)) * pxPerMin - 2);
+          const { pos, size } = getSpanRect(toMins(a.start), toMins(a.end), orderedHours, pxPerHour);
+          const status = getActStatus(a, nowMins);
           const isStarred = state.stars.includes(a.id);
           return `
-            <div class="pg-tile ${isStarred ? "starred" : ""}" data-open="${a.id}" style="top:${top}px; height:${height}px; background:${st.bg};">
-              <div class="pg-tile-name">${isStarred ? "★ " : ""}${a.name}</div>
-              <div class="pg-tile-time">${a.start}–${a.end}</div>
+            <div class="act-tile ${status} ${isStarred ? "starred" : ""}" data-open="${a.id}" style="top:${pos}px; height:${size}px; background-color:${st.bg};">
+              <div class="act-name">${isStarred ? "★ " : ""}${a.name}</div>
+              <div class="act-time">${a.start} - ${a.end}</div>
             </div>
           `;
         }).join("");
 
-        // Family schedule blocks from poster
         if (st.id === "robot") {
-          const top = (13.5 * 60 - baseMins) * pxPerMin;
-          const h = (3 * 60) * pxPerMin;
-          tiles += `<div class="pg-family" style="top:${top}px;height:${h}px">REFER TO FAMILY SCHEDULE</div>`;
+          const { pos, size } = getSpanRect(13.5 * 60, 16.5 * 60, orderedHours, pxPerHour);
+          tiles += `<div class="pg-family" style="top:${pos}px;height:${size}px">REFER TO FAMILY SCHEDULE</div>`;
         }
         if (st.id === "poly") {
-          const top = (13.5 * 60 - baseMins) * pxPerMin;
-          const h = (4 * 60) * pxPerMin;
-          tiles += `<div class="pg-family" style="top:${top}px;height:${h}px">REFER TO FAMILY SCHEDULE</div>`;
+          const { pos, size } = getSpanRect(13.5 * 60, 17.5 * 60, orderedHours, pxPerHour);
+          tiles += `<div class="pg-family" style="top:${pos}px;height:${size}px">REFER TO FAMILY SCHEDULE</div>`;
         }
 
-        return `<div class="pg-stage-col">${nowLineHtml}${tiles}</div>`;
+        return `<div class="pg-stage-col" style="height:${totalHeight}px">${nowLineHtml}${tiles}</div>`;
       }).join("");
 
-      const gridCols = `46px repeat(${stagesToShow.length}, minmax(126px, 1fr))`;
+      const gridCols = `50px repeat(${stagesToShow.length}, minmax(134px, 1fr))`;
 
       return `
-        <div class="grid-wrap">
-          <div class="poster-grid" style="grid-template-columns:${gridCols}; min-width:${46 + stagesToShow.length * 130}px">
-            <div class="pg-corner">TIME</div>
-            ${stagesToShow.map(s => `<div class="pg-stage-head">${s.name}</div>`).join("")}
-            <div class="pg-time-col">${hours.join("")}</div>
-            ${stageCols}
+        <div class="poster-grid" style="grid-template-columns:${gridCols}; min-width:${50 + stagesToShow.length * 134}px">
+          <div class="pg-corner">TIME</div>
+          ${stagesToShow.map(s => `<div class="pg-stage-head">${s.name}</div>`).join("")}
+          <div class="pg-time-col" style="height:${totalHeight}px">${hourLabels}</div>
+          ${stageCols}
+        </div>
+      `;
+    }
+
+    function renderGantt(acts, nowMins, orderedHours, stagesToShow) {
+      const pxPerHour = 132;
+      const totalWidth = orderedHours.length * pxPerHour;
+      const stageColWidth = 138;
+
+      const hourCells = orderedHours.map(h => {
+        const label = state.sort === "latest"
+          ? `${String(h + 1).padStart(2, "0")}:00`
+          : `${String(h).padStart(2, "0")}:00`;
+        return `<div class="gg-hour-cell">${label}</div>`;
+      }).join("");
+
+      let nowLineHtml = "";
+      if (nowMins >= 13 * 60 && nowMins <= 23 * 60) {
+        const left = minsToPos(nowMins, orderedHours, pxPerHour);
+        nowLineHtml = `<div class="gg-now-line" style="left:${left}px"></div>`;
+      }
+
+      const rows = stagesToShow.map(st => {
+        const stageActs = acts.filter(a => a.stage === st.id && (!state.onlyMyLineup || state.stars.includes(a.id)));
+        let tiles = stageActs.map(a => {
+          const { pos, size } = getSpanRect(toMins(a.start), toMins(a.end), orderedHours, pxPerHour);
+          const status = getActStatus(a, nowMins);
+          const isStarred = state.stars.includes(a.id);
+          return `
+            <div class="gg-tile ${status} ${isStarred ? "starred" : ""}" data-open="${a.id}" style="left:${pos}px; width:${size}px; background-color:${st.bg};">
+              <div class="act-name">${isStarred ? "★ " : ""}${a.name}</div>
+              <div class="act-time">${a.start} - ${a.end}</div>
+            </div>
+          `;
+        }).join("");
+
+        if (st.id === "robot") {
+          const { pos, size } = getSpanRect(13.5 * 60, 16.5 * 60, orderedHours, pxPerHour);
+          tiles += `<div class="gg-family" style="left:${pos}px;width:${size}px">REFER TO FAMILY SCHEDULE</div>`;
+        }
+        if (st.id === "poly") {
+          const { pos, size } = getSpanRect(13.5 * 60, 17.5 * 60, orderedHours, pxPerHour);
+          tiles += `<div class="gg-family" style="left:${pos}px;width:${size}px">REFER TO FAMILY SCHEDULE</div>`;
+        }
+
+        return `
+          <div class="gg-stage-label">
+            <span class="gg-stage-dot" style="background:${st.bg}; border: 1px solid rgba(20,53,41,0.3)"></span>
+            <span class="gg-stage-text">${st.short}</span>
           </div>
+          <div class="gg-row-track" style="width:${totalWidth}px">${nowLineHtml}${tiles}</div>
+        `;
+      }).join("");
+
+      return `
+        <div class="gantt-grid" style="grid-template-columns: ${stageColWidth}px ${totalWidth}px; min-width: ${stageColWidth + totalWidth}px">
+          <div class="gg-corner">STAGE</div>
+          <div class="gg-time-head">${hourCells}</div>
+          ${rows}
         </div>
       `;
     }
 
     function render() {
-      const nowMins = getFestivalNowMins();
-      renderStagePills();
+      const acts = DAYS[state.day].acts;
+      const nowMins = getNowMins();
+      const orderedHours = getOrderedHours();
+      const stagesToShow = state.stageFilter === "all" ? STAGES : STAGES.filter(s => s.id === state.stageFilter);
+
+      renderControls();
+      updateHeaderAndMenuUI();
 
       const main = document.getElementById("mainContent");
-      const content = state.view === "timeline" ? renderTimeline(nowMins) : renderGrid(nowMins);
-      main.innerHTML = content + `<div class="footer-note">Lineup & set times per Clockenflap Sunday Schedule (6 Dec 2026). Subject to change.</div>`;
+      if (!acts.length) {
+        main.innerHTML = `
+          <div class="day-placeholder">
+            <h3>Day ${state.day} Schedule Not Loaded</h3>
+            <p>${DAYS[state.day].label} timetable hasn't been added yet. Switch back to Day 3 for Sunday's full lineup.</p>
+            <button type="button" id="backToD3">View Day 3 (Sunday)</button>
+          </div>
+        `;
+        document.getElementById("backToD3").addEventListener("click", () => {
+          state.day = 3;
+          localStorage.setItem("cf26_v6_day", "3");
+          render();
+        });
+        return;
+      }
+
+      main.innerHTML = state.layout === "gantt"
+        ? renderGantt(acts, nowMins, orderedHours, stagesToShow)
+        : renderVerticalGrid(acts, nowMins, orderedHours, stagesToShow);
 
       main.querySelectorAll("[data-open]").forEach(el => {
         el.addEventListener("click", () => openModal(el.dataset.open));
-      });
-      main.querySelectorAll("[data-star]").forEach(btn => {
-        btn.addEventListener("click", (e) => toggleStar(btn.dataset.star, e));
       });
     }
 
     function updateModalStarBtn(id) {
       const btn = document.getElementById("mStarBtn");
       const isStarred = state.stars.includes(id);
-      btn.className = `btn-star-full ${isStarred ? "starred" : ""}`;
-      btn.textContent = isStarred ? "★ In My Lineup (Tap to Remove)" : "☆ Add to My Lineup";
+      btn.className = `c03-btn-star ${isStarred ? "starred" : ""}`;
+      btn.textContent = isStarred ? "★ In my lineup" : "☆ Add to my lineup";
+    }
+
+    function toggleStar(id) {
+      if (state.stars.includes(id)) {
+        state.stars = state.stars.filter(x => x !== id);
+      } else {
+        state.stars.push(id);
+      }
+      localStorage.setItem("cf26_sun_stars", JSON.stringify(state.stars));
+      render();
+      if (state.activeActId === id) updateModalStarBtn(id);
     }
 
     function openModal(id) {
-      const act = ACTS.find(a => a.id === id);
+      const act = DAYS[state.day].acts.find(a => a.id === id);
       if (!act) return;
       state.activeActId = id;
       const st = stageMap[act.stage];
 
       const mStage = document.getElementById("mStage");
       mStage.textContent = st.name;
-      mStage.style.background = st.bg;
+      mStage.style.backgroundColor = st.bg;
 
+      document.getElementById("mTime").textContent = `${act.start} – ${act.end}`;
       document.getElementById("mName").textContent = act.name;
-      document.getElementById("mMeta").innerHTML = `
-        <span class="meta-chip">🕒 ${act.start} – ${act.end}</span>
-        <span class="meta-chip">📍 ${act.origin}</span>
-        <span class="meta-chip">🎵 ${act.genre}</span>
-      `;
-
-      document.getElementById("mFacts").innerHTML = act.facts.map(f => `<li>${f}</li>`).join("");
-
-      const aiUrl = `https://www.google.com/search?udm=50&q=${encodeURIComponent(act.name)}`;
-      document.getElementById("mAiLink").href = aiUrl;
-      document.getElementById("mAiLabel").textContent = `Ask Google AI Mode about "${act.name}"`;
+      document.getElementById("mSubline").textContent = `${act.genre} / ${act.origin}`;
+      document.getElementById("mFacts").innerHTML = act.facts.map(f => `<div>• ${f}</div>`).join("");
+      document.getElementById("mSearchLink").href = `https://www.google.com/search?q=${encodeURIComponent(act.name)}`;
 
       updateModalStarBtn(id);
       document.getElementById("modalBackdrop").classList.add("open");
@@ -1600,27 +1370,50 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    // Event bindings
-    document.querySelectorAll(".seg-btn").forEach(btn => {
+    function toggleMenu(force) {
+      const panel = document.getElementById("menuPanel");
+      const backdrop = document.getElementById("menuBackdrop");
+      const open = typeof force === "boolean" ? force : !panel.classList.contains("open");
+      panel.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    document.getElementById("menuBtn").addEventListener("click", () => toggleMenu());
+    document.getElementById("menuBackdrop").addEventListener("click", () => toggleMenu(false));
+
+    document.querySelectorAll(".day-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.view = btn.dataset.view;
+        state.day = Number(btn.dataset.day);
+        localStorage.setItem("cf26_v6_day", String(state.day));
         render();
       });
     });
 
-    document.getElementById("myLineupBtn").addEventListener("click", () => {
-      state.onlyMyLineup = !state.onlyMyLineup;
-      document.getElementById("myLineupBtn").classList.toggle("active", state.onlyMyLineup);
-      render();
+    document.querySelectorAll("[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort;
+        localStorage.setItem("cf26_v6_sort", state.sort);
+        toggleMenu(false);
+        render();
+      });
     });
 
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      state.dark = !state.dark;
-      document.body.classList.toggle("dark", state.dark);
-      localStorage.setItem("cf26_dark", state.dark ? "1" : "0");
-      document.getElementById("themeBtn").textContent = state.dark ? "☀️ Light" : "🌙 Dark";
+    document.querySelectorAll("[data-layout]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.layout = btn.dataset.layout;
+        localStorage.setItem("cf26_v6_layout", state.layout);
+        toggleMenu(false);
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-theme]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.dark = btn.dataset.theme === "dark";
+        localStorage.setItem("cf26_dark", state.dark ? "1" : "0");
+        applyTheme();
+        updateHeaderAndMenuUI();
+      });
     });
 
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
@@ -1631,17 +1424,14 @@
       if (state.activeActId) toggleStar(state.activeActId);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        toggleMenu(false);
+      }
     });
 
-    // Init
-    saveStars();
-    updateClock();
     render();
-    setInterval(() => {
-      updateClock();
-      render();
-    }, 60000);
+    setInterval(render, 60000);
   </script>
 </body>
 </html>
